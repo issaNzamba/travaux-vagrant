@@ -44,7 +44,7 @@ L'infrastructure repose sur deux machines virtuelles interconnectées sur un ré
 ### Lancement
 ```bash
 # 1. Cloner le projet
-git clone [https://github.com/TON_PSEUDO/travaux-vagrant.git](https://github.com/TON_PSEUDO/travaux-vagrant.git)
+git clone [https://github.com/issaNzamba/travaux-vagrant.git](https://github.com/issaNzamba/travaux-vagrant.git)
 cd travaux-vagrant
 
 # 2. Lancer et provisionner automatiquement l'infrastructure
