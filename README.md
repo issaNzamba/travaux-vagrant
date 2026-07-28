@@ -44,8 +44,45 @@ L'infrastructure repose sur deux machines virtuelles interconnectées sur un ré
 ### Lancement
 ```bash
 # 1. Cloner le projet
-git clone [https://github.com/issaNzamba/travaux-vagrant.git](https://github.com/issaNzamba/travaux-vagrant.git)
+git clone https://github.com/issaNzamba/travaux-vagrant.git
 cd travaux-vagrant
 
 # 2. Lancer et provisionner automatiquement l'infrastructure
 vagrant up
+```
+
+---
+
+## 🧪 Connexion, Tests et Captures d'Écran
+
+### 1. Validation de Tomcat (`srv-app`)
+L'interface web d'Apache Tomcat 9 est directement accessible depuis la machine hôte sur [http://localhost:8080](http://localhost:8080) :
+
+![Page d'accueil Apache Tomcat 9](./docs/images/tomcat-welcome.png)
+
+### 2. Accès SSH au Serveur Applicatif (`srv-app`)
+```bash
+vagrant ssh srv-app
+```
+![Terminal srv-app](./docs/images/ssh-srv-app.png)
+
+### 3. Accès SSH au Serveur de Base de Données (`srv-db`)
+```bash
+vagrant ssh srv-db
+```
+![Terminal srv-db](./docs/images/ssh-srv-db.png)
+
+### 4. Validation de la connexion BDD inter-VM
+Depuis le terminal de `srv-app`, la connexion distante à MariaDB sur `srv-db` est validée :
+```bash
+mysql -h 192.168.56.11 -u ndi -p webapp_db -e "SHOW TABLES;"
+```
+
+---
+
+## 🧹 Administration des Machines
+
+* **Éteindre les VM :** `vagrant halt`
+* **Redémarrer les VM :** `vagrant reload`
+* **Relancer le provisionnement :** `vagrant provision`
+* **Supprimer l'environnement :** `vagrant destroy -f`
