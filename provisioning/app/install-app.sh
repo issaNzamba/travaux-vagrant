@@ -12,6 +12,9 @@ apt-get install -y openjdk-8-jdk openjdk-11-jdk openjdk-17-jdk
 echo "===> [srv-app - Ubuntu Jammy] Installation de Tomcat 9..."
 apt-get install -y tomcat9 tomcat9-admin
 
+echo "===> [srv-app - Ubuntu Jammy] Installation du client MySQL..."
+apt-get install -y default-mysql-client
+
 echo "===> [srv-app - Ubuntu Jammy] Configuration de Java 17 par défaut..."
 update-java-alternatives --set java-1.17.0-openjdk-amd64 || true
 
