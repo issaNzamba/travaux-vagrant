@@ -75,7 +75,8 @@ vagrant ssh srv-db
 ### 4. Validation de la connexion BDD inter-VM
 Depuis le terminal de `srv-app`, la connexion distante à MariaDB sur `srv-db` est validée :
 ```bash
-mysql -h 192.168.56.11 -u ndi -p webapp_db -e "SHOW TABLES;"
+ping -c 4 192.168.56.11
+mysql -h 192.168.56.11 -u ndi -p -e "SHOW DATABASES;"
 ```
 
 ---
