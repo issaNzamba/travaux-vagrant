@@ -77,6 +77,7 @@ Depuis le terminal de `srv-app`, la connexion distante à MariaDB sur `srv-db` e
 ```bash
 ping -c 4 192.168.56.11
 mysql -h 192.168.56.11 -u ndi -p -e "SHOW DATABASES;"
+mysql -h 192.168.56.11 -u ndi -p webapp_db -e "CREATE TABLE test (id INT); SHOW TABLES;"
 ```
 
 ---
